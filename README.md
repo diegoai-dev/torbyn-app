@@ -2,45 +2,21 @@
 
 **The trust layer for your AI workspace.**
 
-*Write the context once. Every agent gets it.*
+![Latest version](https://img.shields.io/github/v/release/diegoai-dev/torbyn-releases?sort=semver&label=version)
 
 [Español](README.es.md) · [Website](https://torbyn.com/en) · [Request early access](https://torbyn.com/en/acceso-anticipado)
 
 ![Four agents in Torbyn: Claude Code blocked an edit in another agent's path, and every cell shows its contract](docs/capturas/app-rutas-y-contrato-en.png)
 
-## What it is
+## What it is and who it's for
 
-Torbyn is a Windows desktop app that opens your coding agents —Claude Code,
-Codex, Gemini CLI, OpenCode and Droid— in real terminals, all in one window
-and with the same project context. You can also open a plain terminal.
+Torbyn is a Windows desktop app that opens your coding agents (Claude Code,
+Codex, Gemini CLI, OpenCode and Droid) in real terminals, all in one window
+and with the same project context. It is for people who work with several
+coding agents at once on the same project and already use those tools with
+their own account. Torbyn includes no AI.
 
-Torbyn includes no AI: each tool uses your own account. Each one signs in on
-its own, in its own terminal.
-
-## Who it is for
-
-People who work with several coding agents at once on the same project and
-already use those tools with their own account.
-
-## The problem it solves
-
-With separate terminals:
-
-- you explain the project to each agent, one by one;
-- keeping their folders apart is up to you;
-- so is watching what each one touches.
-
-And when several agents work in the same folder, they overwrite each other:
-two of them edit the same file and the last one to write wins.
-
-With Torbyn:
-
-- you write the context once and it reaches all of them;
-- each agent can work in its own copy of the project, on its own branch;
-- you decide which parts of the project each one can touch;
-- you see whether each agent kept to that, and what it changed, file by file.
-
-## How it works
+## What it does
 
 ```mermaid
 flowchart LR
@@ -56,50 +32,76 @@ flowchart LR
     T -. "signed updates" .-> R["Torbyn's public releases"]
 ```
 
-1. **You create a project.** It can be a new folder or an existing one, with
-   or without git.
-2. **You write the context:** what the project is about and its rules. You
-   write it; Torbyn doesn't summarise or change it, and it captures nothing
-   on its own.
-3. **You launch the team.** You pick which tools and how many agents of each.
-   Each agent chooses where it works, in the launcher:
-   - “Project folder”;
-   - “Own worktree”, on its own branch;
-   - “New folder”;
-   - “Existing folder…”.
+- **The context, once.** You write it (Torbyn doesn't summarise it and
+  captures nothing on its own), and Torbyn delivers it in the rules file each
+  tool reads when it starts: Claude Code in its own file; Codex, OpenCode and
+  Droid in `AGENTS.md`; Gemini CLI in `GEMINI.md`. With Claude Code it was
+  measured that it uses it, and its cell says **“Measured”**; with the others
+  it is delivered but not measured, and the cell says **“Delivered · not
+  measured”**.
+- **A folder per agent.** In the launcher, each agent chooses where it works:
+  the project folder, its own worktree on its own branch, a new folder or an
+  existing one. With a repository that already has commits, the first agent
+  uses the project folder and the rest get a worktree each, so they don't
+  overwrite each other.
+- **Reserved paths.** You assign parts of the project to an agent or to
+  yourself, for example `src/payments/` only for the payments agent.
+  - **In Claude Code they are enforced:** Torbyn stops an agent from editing
+    what belongs to another, also if the path was assigned after it opened.
+    It needs Git for Windows.
+  - **In the other tools they are an instruction:** the agent is told, and
+    Torbyn warns you if it steps out.
+- **Work contract.** Three lists per project: paths reserved for an agent,
+  read-only paths and, if you want, the only paths an agent may write in. In
+  Claude Code it is enforced; in the other tools it is delivered as an
+  instruction. Each cell says **“Contract: met”**, **“Contract: 1 breach”**
+  (or more) or **“Contract: not checked”** with the reason, checked with git
+  against the commit the agent's folder had when it was launched.
+- **Each agent's changes**, file by file. Putting several agents' work
+  together is up to you, with git.
+- **Your Claude Code quota**: how much is left of the five-hour one and the
+  weekly one.
+- **In English and Spanish**, following Windows or the language you choose.
 
-   With a repository that already has commits, the first agent uses the
-   project folder and the rest get a worktree each, so they don't overwrite
-   each other.
-4. **Torbyn delivers the context** in the rules file each tool reads when it
-   starts. It only does so with tools whose rules file is verified in their
-   official documentation:
-   - Claude Code, in its own file;
-   - Codex, OpenCode and Droid, in `AGENTS.md`;
-   - Gemini CLI, in `GEMINI.md`.
+### What it doesn't do
 
-   With Claude Code it was measured that it uses the delivered context, and
-   its cell says **“Measured”**. With the others the context is delivered but
-   not measured, and the cell says **“Delivered · not measured”**. If you
-   change the context, you deliver it to all of them with one click.
-5. **You assign paths**, in the launcher (“Reserved paths”) or later in the
-   context drawer (“Assigned paths”). For example, `src/payments/` only for
-   the payments agent, or a path only for you.
-   - With Claude Code, Torbyn stops an agent from editing what belongs to
-     another, also if the path was assigned after it opened. Stopping it in
-     Claude Code needs Git for Windows.
-   - With the other tools, Torbyn tells them and warns you if they step out.
-6. **Each agent has a work contract.** Three lists: the paths reserved for
-   an agent, the read-only ones (assigned to you), and, if you want, the
-   paths an agent is allowed to write in (“Allowed paths”). Each cell says
-   whether the agent kept to it: **“Contract: met”**, **“Contract: 1
-   breach”** (or more), or **“Contract: not checked”** with the reason. Torbyn checks it with git against the commit
-   the agent's folder had when it was launched.
-7. **You review the changes** of each agent, file by file. Putting several
-   agents' work together is up to you, with git.
+- It only runs on 64-bit Windows 11 (Windows 10 not yet tested).
+- It includes no AI: each tool uses your own account and signs in in its own
+  terminal.
+- What an agent changes with terminal commands (Bash) is not stopped.
+- To warn you with the other tools, each agent has to work in its own folder
+  with git. If they share a folder, or there is no git, Torbyn can't tell who
+  changed what.
+- It doesn't put the agents' work together.
 
-Torbyn also shows how much of your Claude Code quota you have left: the
-five-hour one and the weekly one.
+### Privacy by design
+
+- **Your code, your context and your keys don't leave your computer for any
+  Torbyn server.** The app connects to Torbyn only for your account (sign
+  in, create the account, see your sessions, sign out and delete the
+  account) and to check for updates. Each tool talks to its own service,
+  under its own terms.
+- **It doesn't read your terminals.** What happens in a terminal goes from
+  the tool to the window without Torbyn reading, storing or sending it. There
+  is one exception: the cursor position (two numbers, never the text), to
+  know when to remove the “Opening…” notice.
+- **No telemetry.** The app carries no analytics or crash reporting, and the
+  website loads no analytics library.
+- **It doesn't store your tools' keys.** For Torbyn it stores your session,
+  encrypted with Windows' protection, and never your password.
+- **Reading your repository runs nothing from it.** To show you the changes
+  and check the contract, Torbyn uses git on your computer, without running
+  hooks, filters or other programs the repository has configured.
+- **What it records stays on your computer, and only what's needed.** For
+  example, the Claude Code quota or, when it blocks an edit, the time, the
+  tool, the path, its owner and the decision.
+- **You can delete your account** from “Settings”. Your account and its data
+  are deleted from the server; your projects are left untouched.
+  - Database backups may keep that data for a limited time, until they are
+    rotated.
+  - What Torbyn stores on your computer (your session, your project list and
+    your settings) **is not deleted when you uninstall**: you remove it by
+    hand, by deleting Torbyn's data folder from your Windows profile.
 
 ### Screenshots
 
@@ -122,86 +124,57 @@ Claude Code, tried to edit `src/payments/charge.ts`, which belongs to
 “payments”: Torbyn blocked it. More screenshots in
 [`docs/capturas/`](docs/capturas/README.md).
 
-## What it doesn't do
+## Installation
 
-- It only runs on 64-bit Windows 10 and 11.
-- It includes no AI: each tool uses your own account.
-- With Claude Code, Torbyn stops an agent from editing what belongs to
-  another. With the other tools, it tells them and warns you if they step
-  out.
-- What an agent changes with terminal commands (Bash) is not stopped.
-- Stopping it in Claude Code needs Git for Windows.
-- To warn you with the other tools, each agent has to work in its own folder
-  with git. If they share a folder, or there is no git, Torbyn can't tell who
-  changed what.
-- It doesn't put the agents' work together: you do that, with git.
+**Requirements:** 64-bit Windows 11 (Windows 10 not yet tested); the tools
+you want to use, installed and signed in with your account; and Git for
+Windows, for the worktrees and for reserved paths to be enforced in Claude
+Code.
 
-## Privacy by design
+1. **Request early access** at <https://torbyn.com/en/acceso-anticipado>. The
+   download isn't public: we send you the installer,
+   `Torbyn-Setup-X.Y.Z.exe`, together with its `SHA256SUMS.txt`.
+2. **Check its SHA-256** before opening it. In PowerShell, from the folder
+   where you saved it:
 
-- **Your code, your context and your keys don't leave your computer for any
-  Torbyn server.** The app connects to Torbyn only for your account (sign
-  in, create the account, see your sessions, sign out and delete the
-  account) and to check for updates. Each tool talks to its own service,
-  under its own terms.
-- **It doesn't read your terminals.** What happens in a terminal goes from
-  the tool to the window without Torbyn reading, storing or sending it. There
-  is one exception: the cursor position (two numbers, never the text), to
-  know when to remove the “Opening…” notice.
-- **It captures nothing on its own.** You write the context.
-- **No telemetry.** The app carries no analytics or crash reporting, and the
-  website loads no analytics library.
-- **It doesn't store your tools' keys.** Each one signs in in its own
-  terminal. For Torbyn it stores your session, encrypted with Windows'
-  protection, and never your password.
-- **Reading your repository runs nothing from it.** To show you the changes
-  and check the contract, Torbyn uses git on your computer, without running
-  hooks, filters or other programs the repository has configured.
-- **What it records stays on your computer, and only what's needed.** For
-  example, the Claude Code quota or, when it blocks an edit, the time, the
-  tool, the path, its owner and the decision.
-- **You can delete your account** from “Settings”, confirming with your
-  password (or, if you signed in with GitHub, Google or Facebook, with that
-  provider). Your account and its data are deleted from the server; your
-  projects are left untouched.
-  - Database backups may keep that data for a limited time, until they are
-    rotated.
-  - What Torbyn stores on your computer (your session, your project list and
-    your settings) **is not deleted when you uninstall**: you remove it by
-    hand, by deleting Torbyn's data folder from your Windows profile.
+   ```powershell
+   Get-FileHash .\Torbyn-Setup-X.Y.Z.exe -Algorithm SHA256
+   ```
 
-## Updates and security
+   The result must match that file's line in the `SHA256SUMS.txt` you
+   received with the installer. If it doesn't match, don't open it and
+   write to us.
+3. **Open it.** The installer isn't code-signed yet, so Windows SmartScreen
+   may show “Windows protected your PC”. If the SHA-256 matches, choose “More
+   info” and then “Run anyway”.
+4. **Installing takes one click** and is for your user only. When it
+   finishes, Torbyn opens: sign in, or create your account with your email
+   and a password.
 
-- **Torbyn updates itself.** It only installs an update that comes from
-  Torbyn's public releases, matches the SHA-512 published with it and carries
-  a valid Ed25519 signature from a key the app ships with. It never installs
-  an older version.
-- **Two ways in.** When only the app's code changes, “Restart to update”
-  swaps it in a few seconds and watches that the new version starts; if it
-  doesn't, it goes back to the previous one. Anything else goes through the
-  full installer. Without pressing the button, the update installs when you
-  close Torbyn.
-- **The installer isn't code-signed yet.** It has no publisher certificate,
-  so Windows SmartScreen may warn that the publisher is unknown. Code signing
-  is pending.
+## Updates
 
-## Current status
+Torbyn updates itself from the releases repository and checks the integrity
+and signature of each update before installing it; if either check fails, it
+doesn’t install it.
 
-- **Version:** 0.1.9, released on 16 November 2026.
-- **Access:** early access. Torbyn is onboarding its first users, so the
-  download isn't public: request early access and we'll send you the
-  installer, at <https://torbyn.com/en/acceso-anticipado>.
-- **Account:** with email and password, or with GitHub, Google or Facebook.
+What changes in each version: [changelog](https://github.com/diegoai-dev/torbyn-releases/blob/main/CHANGELOG.md).
+
+## Early access and contact
+
+- **Access:** Torbyn is onboarding its first users. Request early access at
+  <https://torbyn.com/en/acceso-anticipado> and we'll send you the installer.
 - **Modes:** **Code**, the workspace with the agents, is available; **Agent**
   and **Chat** are marked “Coming soon”.
 - **Price:** a single plan at $30 a month, with no AI included. It can't be
   bought yet: you'll be able to when the download opens.
+- **Contact:** <hello@torbyn.com> · <https://torbyn.com/en>
 
-## Roadmap
+### Roadmap
 
 A direction, not a commitment to dates.
 
 - **More tools.** Listed on the website as “Coming soon”: Cursor Agent,
-  GitHub Copilot, Grok Build, Kimi Code, Amp and Antigravity.
+  GitHub Copilot, Grok Build, Kimi Code and Amp.
 - **Agent mode:** several agents coordinated with each other.
 - **Chat mode:** talk to your tool without opening a terminal.
 - **Code signing** for the installer.
@@ -210,23 +183,16 @@ A direction, not a commitment to dates.
   assigned paths, the work contract and a folder per agent exist. Summary in
   [`docs/capa-de-confianza.md`](docs/capa-de-confianza.md).
 
-## Links
+## Security
 
-- Website: <https://torbyn.com/en>
-- Early access: <https://torbyn.com/en/acceso-anticipado>
-- Contact: <hello@torbyn.com>
+If you find a vulnerability, don't post it in an issue: follow
+[SECURITY.md](SECURITY.md).
 
-## Who's behind it
-
-Torbyn is made by Diego Gómez, its founder, from Panama. Founder and sole
-developer of Torbyn since August 2026.
-
-## License
+## Trademarks and legal notices
 
 All rights reserved. See [LICENSE](LICENSE).
 
 Claude Code, Codex, Gemini CLI, OpenCode, Droid, Cursor, GitHub Copilot, Grok
-Build, Kimi Code, Amp and Antigravity are trademarks of their respective
-owners. Torbyn is an independent product: it is not affiliated with, endorsed
-by, or sponsored by them. Names and logos are used only to identify the tools
-it works with.
+Build, Kimi Code and Amp are trademarks of their respective owners. Torbyn is
+an independent product: it is not affiliated with, endorsed by, or sponsored
+by them. Names are used only to identify the tools it works with.

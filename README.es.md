@@ -64,8 +64,10 @@ La app queda congelada salvo arreglos y un rediseño visual en curso. El desarro
 
 ## Probar la app
 
-La descarga no es pública. [Pide acceso anticipado](https://torbyn.com/en/acceso-anticipado)
-y te enviamos el instalador con su `SHA256SUMS.txt`.
+La app está en acceso anticipado: [pídelo en torbyn.com](https://torbyn.com/acceso-anticipado).
+Los instaladores y las actualizaciones firmadas se distribuyen desde los
+[Releases de diegoai-dev/torbyn-releases](https://github.com/diegoai-dev/torbyn-releases/releases/latest);
+la última versión incluye `SHA256SUMS.txt`.
 
 - Requiere Windows 11 de 64 bits (Windows 10 sin probar todavía), las
   herramientas de agentes que uses (con tu propia cuenta) y Git para Windows.

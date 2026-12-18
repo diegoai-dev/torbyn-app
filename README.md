@@ -65,8 +65,10 @@ New development goes into blocking and receipts.
 
 ## Try the app
 
-The download isn't public. [Request early access](https://torbyn.com/en/acceso-anticipado)
-and we'll send you the installer with its `SHA256SUMS.txt`.
+The app is in early access: [request it at torbyn.com](https://torbyn.com/en/acceso-anticipado).
+Installers and signed updates are distributed from the
+[Releases of diegoai-dev/torbyn-releases](https://github.com/diegoai-dev/torbyn-releases/releases/latest);
+the latest one includes `SHA256SUMS.txt`.
 
 - Requires 64-bit Windows 11 (Windows 10 not yet tested), the agent tools you
   use (with your own account) and Git for Windows.
